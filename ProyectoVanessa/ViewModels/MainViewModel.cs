@@ -33,7 +33,7 @@ namespace ProyectoVanessa.ViewModels
         [ObservableProperty] private Receta recetaSeleccionada;
 
         // Cargar recetas de SQLite
-        private async void CargarRecetas() =>
+        private async Task CargarRecetas() =>
             RecetasGuardadas = new ObservableCollection<Receta>(await _context.Recetas.ToListAsync());
 
         partial void OnRecetaSeleccionadaChanged(Receta value)
