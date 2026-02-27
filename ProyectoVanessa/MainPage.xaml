@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoVanessa.MainPage"
+             Title="Calculadora de pesos"
+             xmlns:vm="clr-namespace:ProyectoVanessa.ViewModels">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Recetas Guardadas" FontAttributes="Bold" TextColor="White"/>
+            <Picker ItemsSource="{Binding RecetasGuardadas}" 
+                    ItemDisplayBinding="{Binding Nombre}" 
+                    SelectedItem="{Binding RecetaSeleccionada}"
+                    TextColor="White"
+                    Title="Selecciona receta"/>
+
+            <BoxView HeightRequest="1" Color="gray"/>
+
+            <Entry Placeholder="Nombre de la Receta" Text="{Binding NombreReceta}" TextColor="White" />
+
+            <Border Stroke="#D1D1D1"
+                StrokeThickness="1"
+                Padding="15"
+                HorizontalOptions="Fill"
+                StrokeShape="RoundRectangle 12"
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Entry Placeholder="Nombre Ingrediente" Text="{Binding NuevoIngNombre}" TextColor="Black" />
+                    <Entry Placeholder="% Porcentaje" Text="{Binding NuevoIngPorcentaje}" Keyboard="Numeric" TextColor="Black" />
+                    <Button Text="Agregar Ingrediente" TextColor="White" FontSize="16" FontAttributes="Bold" Command="{Binding AgregarIngredienteCommand}" BackgroundColor="Green"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding TotalPorcentaje, StringFormat='Total Porcentaje: {0}%'}" 
+                   TextColor="{Binding TotalPorcentaje, Converter={StaticResource PctColorConverter}}"
+                   HorizontalOptions="Center" FontAttributes="Bold" FontSize="18"/>
+
+            <BoxView HeightRequest="1" Color="Gray"/>
+
+            <Label Text="Cálculo de Pesos" FontAttributes="Bold"/>
+            <HorizontalStackLayout Spacing="10">
+                <Picker Title="Selecciona Base" ItemsSource="{Binding Ingredientes}" 
+                        ItemDisplayBinding="{Binding Nombre}" SelectedItem="{Binding IngredienteBase}" WidthRequest="150"/>
+                <Entry Placeholder="Peso (g)" Text="{Binding PesoConocido}" Keyboard="Numeric" WidthRequest="100"/>
+            </HorizontalStackLayout>
+            <Button Text="CALCULAR PESOS" Command="{Binding CalcularPesosCommand}" BackgroundColor="Teal"/>
+
+            <CollectionView ItemsSource="{Binding Ingredientes}" HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,50,90,40" Padding="5" ColumnSpacing="15">
+                            <Label Text="{Binding Nombre}" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding Porcentaje, StringFormat='{0}%'}" VerticalOptions="Center"/>
+                            <Label Grid.Column="2" Text="{Binding Peso, StringFormat='{0:F3}g'}" FontAttributes="Bold" VerticalOptions="Center"/>
+                            <Button Grid.Column="3" Text="X" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=EliminarIngredienteCommand}" 
+                                    CommandParameter="{Binding .}" BackgroundColor="Red" Padding="0"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="GUARDAR RECETA" Command="{Binding GuardarRecetaCommand}" CornerRadius="20"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
